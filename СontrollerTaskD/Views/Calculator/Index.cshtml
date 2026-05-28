@@ -1,0 +1,41 @@
+﻿@model ControllerTask.Models.CalculatorModel.CalculatorModel
+
+
+@{
+    ViewData["Title"] = "Калькулятор";
+}
+
+<div class="text-center">
+    <h2>Простий Калькулятор</h2>
+    <hr />
+
+    <form asp-controller="Calculator" asp-action="Index" method="post" class="mt-4">
+
+        <div class="form-group mb-3">
+            <label asp-for="Number1" class="form-label">Перше число:</label>
+            <input asp-for="Number1" type="number" step="any" class="form-control" style="width: 300px; margin: 0 auto;" required />
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Number2" class="form-label">Друге число:</label>
+            <input asp-for="Number2" type="number" step="any" class="form-control" style="width: 300px; margin: 0 auto;" required />
+        </div>
+
+        <div class="mb-4">
+            <button type="submit" name="Operation" value="+" class="btn btn-primary m-1">+</button>
+            <button type="submit" name="Operation" value="-" class="btn btn-primary m-1">-</button>
+            <button type="submit" name="Operation" value="*" class="btn btn-primary m-1">*</button>
+            <button type="submit" name="Operation" value="/" class="btn btn-primary m-1">/</button>
+        </div>
+
+    </form>
+
+    @if (Model.Result.HasValue)
+    {
+        <div class="alert alert-success d-inline-block mt-3">
+            <h4>Результат: @Model.Result</h4>
+        </div>
+    }
+
+    @Html.ValidationSummary(true, "", new { @class = "text-danger mt-3" })
+</div>

@@ -1,0 +1,80 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+    <style>
+            table {
+                border-collapse: collapse;
+                margin-top: 15px;
+                width: 100%;
+                max-width: 500px;
+            }
+
+            th, td {
+                border: 1px solid #ccc;
+                padding: 8px;
+                text-align: left;
+            }
+
+            th {
+                background-color: #f4f4f4;
+            }
+    </style>
+</head>
+<body>
+    <p>
+        <a asp-action="clientinfo">Test Controller Method (Single Client JSON)</a>
+    </p>
+
+    <button id="button">Завантажити масив Client</button>
+
+    <table id="clientsTable" style="display: none;">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Login</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+
+    <script>
+            let btn = document.querySelector("#button");
+            let xhr = new XMLHttpRequest();
+
+            btn.addEventListener("click", () => {
+                xhr.open("GET", "/json/clientlist");
+
+                xhr.onload = () => {
+                    if (xhr.status === 200) {
+                        let response = JSON.parse(xhr.response);
+                        let tbody = document.querySelector("#tableBody");
+
+                        tbody.innerHTML = "";
+
+                        response.forEach(client => {
+                            let row = `<tr>
+                                <td>${client.id}</td>
+                                <td>${client.login}</td>
+                                <td>${client.email}</td>
+                            </tr>`;
+
+                            tbody.insertAdjacentHTML("beforeend", row);
+                        });
+
+                        document.querySelector("#clientsTable").style.display = "table";
+                    } else {
+                        alert("Помилка завантаження даних");
+                    }
+                }
+                xhr.send();
+            });
+    </script>
+</body>
+</html>

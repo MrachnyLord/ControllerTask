@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="001_SimpleApp/001_SimpleApp.csproj" />
+  <Project Path="Action Results/Samples/ActionResultsSamples.csproj" />
+  <Project Path="ControllerTask5/ControllerTask5.csproj" />
+  <Project Path="СontrollerTaskD/ControllerTask.csproj" />
+</Solution>

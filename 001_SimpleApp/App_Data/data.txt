@@ -1,0 +1,6 @@
+﻿1, Mobile Phone, 600, Iphone 14 Pro Max, 50
+2, Laptop, 3200, MacBook Pro 16, 20
+3, Keyboard, 35, Logitech MX Keys, 15
+4, Mouse, 10, Logitech MX Master 3, 25
+5, Pen, 1, Pilot G2, 0
+6, Notebook, 1, Moleskine Classic, 4

@@ -1,0 +1,19 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Info List</title>
+</head>
+<body>
+    <h1>Наш довільний список:</h1>
+    <ul>
+        @foreach (var item in ViewBag.Items)
+        {
+            <li>@item</li>
+        }
+    </ul>
+</body>
+</html>
